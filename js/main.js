@@ -3,6 +3,7 @@
 const GAMES = [
   { title: "Nối thú", emoji: "🐼", href: "pikachu/index.html" },
   { title: "Cờ caro", emoji: "⭕", href: "caro/index.html" },
+  { title: "Rắn săn mồi", emoji: "🐍", href: "ransanmoi/index.html" },
 ];
 
 const menu = document.getElementById("menu");

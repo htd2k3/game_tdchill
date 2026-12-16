@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rắn săn mồi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <a class="home" href="../index.html">← Trang chủ</a>
+
+    <header class="bar">
+      <h1>Rắn săn mồi</h1>
+      <div class="stats">
+        <div>Điểm <b id="score">0</b></div>
+        <div>Cao nhất <b id="best">0</b></div>
+      </div>
+    </header>
+
+    <div class="board-wrap">
+      <canvas id="canvas" aria-label="Bàn chơi rắn săn mồi"></canvas>
+      <div class="overlay" id="overlay">
+        <p id="overlayText"></p>
+        <button id="startBtn" type="button">Bắt đầu</button>
+      </div>
+    </div>
+
+    <div class="dpad" aria-label="Nút điều khiển">
+      <button type="button" data-dir="up" aria-label="Lên">▲</button>
+      <button type="button" data-dir="left" aria-label="Trái">◀</button>
+      <button type="button" data-dir="down" aria-label="Xuống">▼</button>
+      <button type="button" data-dir="right" aria-label="Phải">▶</button>
+    </div>
+
+    <p class="hint">Dùng phím mũi tên hoặc WASD, phím cách để tạm dừng. Trên điện thoại thì vuốt trên bàn chơi.</p>
+
+    <footer class="actions">
+      <button id="pauseBtn" type="button">Tạm dừng</button>
+      <button id="newBtn" type="button">Ván mới</button>
+    </footer>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
