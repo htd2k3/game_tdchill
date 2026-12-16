@@ -99,3 +99,14 @@ button { font: inherit; cursor: pointer; }
 .cell.o { color: var(--o); }
 .cell.last { background: #fff1e2; }
 .cell.win { background: var(--win); }
+
+.level { display: flex; align-items: center; gap: 6px; font-size: 0.95rem; }
+.level[hidden] { display: none; }
+.level select {
+  font: inherit;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: #1f3345;
+}

@@ -7,6 +7,7 @@ const $ = (id) => document.getElementById(id);
 const boardEl = $("board");
 
 let board, turn, over, history, vsAi, cells;
+let level = 1; // 0..4 tương ứng cấp 1..5
 
 /* ---------- Dựng bàn cờ ---------- */
 
@@ -162,27 +163,89 @@ function nearStone(r, c) {
   return false;
 }
 
-function aiMove() {
-  if (over) return;
-  let best = -1;
-  let picks = [];
+// 5 cấp độ. atk: coi trọng tấn công, def: coi trọng chặn,
+// noise: độ "ngẫu hứng" khi chấm điểm, blunder: xác suất đánh bừa một nước,
+// look: có tính trước phản ứng của đối thủ hay không.
+const LEVELS = [
+  { name: "Dễ",       atk: 1.0, def: 0.2, noise: 1.5, blunder: 0.40, look: false },
+  { name: "Vừa",      atk: 1.0, def: 0.6, noise: 0.8, blunder: 0.15, look: false },
+  { name: "Khá",      atk: 1.1, def: 0.9, noise: 0.3, blunder: 0.03, look: false },
+  { name: "Khó",      atk: 1.1, def: 1.0, noise: 0,   blunder: 0,    look: false },
+  { name: "Siêu khó", atk: 1.1, def: 1.0, noise: 0,   blunder: 0,    look: true  },
+];
+
+function candidates() {
+  const list = [];
   for (let r = 0; r < N; r++) {
     for (let c = 0; c < N; c++) {
-      if (board[r][c] || !nearStone(r, c)) continue;
-      const score = evaluate(r, c, "O") * 1.1 + evaluate(r, c, "X");
-      if (score > best) { best = score; picks = [[r, c]]; }
-      else if (score === best) picks.push([r, c]);
+      if (!board[r][c] && nearStone(r, c)) list.push([r, c]);
     }
   }
-  if (!picks.length) picks = [[7, 7]];
-  const [r, c] = picks[Math.floor(Math.random() * picks.length)];
-  place(r, c);
+  return list;
+}
+
+function heur(r, c, cfg) {
+  return evaluate(r, c, "O") * cfg.atk + evaluate(r, c, "X") * cfg.def;
+}
+
+function pickRandom(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+// Cấp 1-4: chấm điểm từng ô rồi chọn ô cao nhất (có cộng thêm độ ngẫu nhiên).
+function pickByScore(cand, cfg) {
+  let best = -1;
+  let picks = [];
+  for (const [r, c] of cand) {
+    const score = heur(r, c, cfg) * (1 + cfg.noise * Math.random());
+    if (score > best) { best = score; picks = [[r, c]]; }
+    else if (score === best) picks.push([r, c]);
+  }
+  return pickRandom(picks);
+}
+
+// Cấp 5: lấy vài ô điểm cao nhất, thử đánh vào đó rồi xem đối thủ đáp trả
+// tốt nhất ra sao, chọn nước nào để đối thủ đáp trả yếu nhất.
+function pickByLookahead(cand, cfg) {
+  const scored = cand
+    .map(([r, c]) => ({ r, c, s: heur(r, c, cfg) }))
+    .sort((a, b) => b.s - a.s);
+  if (scored[0].s >= 1000000) return [scored[0].r, scored[0].c]; // thắng ngay hoặc chặn thua ngay
+
+  let bestVal = -Infinity;
+  let picks = [];
+  for (const { r, c, s } of scored.slice(0, 10)) {
+    board[r][c] = "O";
+    let oppBest = 0;
+    for (const [rr, cc] of candidates()) {
+      const v = evaluate(rr, cc, "X") + evaluate(rr, cc, "O") * 0.5;
+      if (v > oppBest) oppBest = v;
+    }
+    board[r][c] = "";
+    const val = s - oppBest * 0.9;
+    if (val > bestVal) { bestVal = val; picks = [[r, c]]; }
+    else if (val === bestVal) picks.push([r, c]);
+  }
+  return pickRandom(picks);
+}
+
+function aiMove() {
+  if (over) return;
+  const cfg = LEVELS[level];
+  const cand = candidates();
+  let move;
+  if (!cand.length) move = [7, 7];
+  else if (Math.random() < cfg.blunder) move = pickRandom(cand);
+  else if (cfg.look) move = pickByLookahead(cand, cfg);
+  else move = pickByScore(cand, cfg);
+  place(move[0], move[1]);
 }
 
 /* ---------- Chế độ & sự kiện ---------- */
 
 function setMode(ai) {
   vsAi = ai;
+  $("levelWrap").hidden = !ai;
   $("modePvp").setAttribute("aria-pressed", String(!ai));
   $("modeAi").setAttribute("aria-pressed", String(ai));
   newGame();
@@ -194,6 +257,10 @@ boardEl.addEventListener("click", (e) => {
 });
 $("modePvp").addEventListener("click", () => setMode(false));
 $("modeAi").addEventListener("click", () => setMode(true));
+$("level").addEventListener("change", (e) => {
+  level = Number(e.target.value);
+  newGame();
+});
 $("undoBtn").addEventListener("click", undo);
 $("newBtn").addEventListener("click", newGame);
 

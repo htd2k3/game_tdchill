@@ -18,6 +18,15 @@
     <div class="modes" role="group" aria-label="Chế độ chơi">
       <button id="modePvp" type="button" aria-pressed="true">2 người</button>
       <button id="modeAi" type="button" aria-pressed="false">Chơi với máy</button>
+      <label class="level" id="levelWrap" hidden>Cấp độ
+        <select id="level">
+          <option value="0">1 - Dễ</option>
+          <option value="1" selected>2 - Vừa</option>
+          <option value="2">3 - Khá</option>
+          <option value="3">4 - Khó</option>
+          <option value="4">5 - Siêu khó</option>
+        </select>
+      </label>
     </div>
 
     <div class="board" id="board" aria-label="Bàn cờ"></div>

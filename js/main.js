@@ -4,6 +4,8 @@ const GAMES = [
   { title: "Nối thú", emoji: "🐼", href: "pikachu/index.html" },
   { title: "Cờ caro", emoji: "⭕", href: "caro/index.html" },
   { title: "Rắn săn mồi", emoji: "🐍", href: "ransanmoi/index.html" },
+  { title: "Dò mìn", emoji: "💣", href: "domin/index.html" },
+  { title: "Xếp khối", emoji: "🧩", href: "xepkhoi/index.html" },
 ];
 
 const menu = document.getElementById("menu");

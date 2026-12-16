@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xếp khối</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <a class="home" href="../index.html">← Trang chủ</a>
+    <h1>Xếp khối</h1>
+
+    <div class="play">
+      <div class="board-wrap">
+        <canvas id="board" aria-label="Bàn chơi xếp khối"></canvas>
+        <div class="overlay" id="overlay">
+          <p id="overlayText"></p>
+          <button id="startBtn" type="button">Bắt đầu</button>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="panel next">
+          <span>Khối tiếp theo</span>
+          <canvas id="next" aria-label="Khối tiếp theo"></canvas>
+        </div>
+        <div class="panel"><span>Điểm</span><b id="score">0</b></div>
+        <div class="panel"><span>Hàng</span><b id="lines">0</b></div>
+        <div class="panel"><span>Cấp</span><b id="level">1</b></div>
+        <div class="panel"><span>Cao nhất</span><b id="best">0</b></div>
+      </aside>
+    </div>
+
+    <div class="pad" aria-label="Nút điều khiển">
+      <button type="button" data-act="left" aria-label="Sang trái">◀</button>
+      <button type="button" data-act="rotate" aria-label="Xoay">↻</button>
+      <button type="button" data-act="right" aria-label="Sang phải">▶</button>
+      <button type="button" data-act="down" aria-label="Rơi nhanh">▼</button>
+      <button type="button" data-act="drop" aria-label="Thả xuống đáy">⤓</button>
+    </div>
+
+    <p class="hint">Phím ← → để di chuyển, ↑ để xoay, ↓ để rơi nhanh, phím cách để thả thẳng xuống đáy, P để tạm dừng.</p>
+
+    <footer class="actions">
+      <button id="pauseBtn" type="button">Tạm dừng</button>
+      <button id="newBtn" type="button">Ván mới</button>
+    </footer>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
