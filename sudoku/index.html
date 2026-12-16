@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sudoku</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <a class="home" href="../index.html">← Trang chủ</a>
+
+    <header class="bar">
+      <h1>Sudoku</h1>
+      <div class="stats">
+        <div>Giờ <b id="time">0:00</b></div>
+        <div>Kỷ lục <b id="best">-</b></div>
+      </div>
+    </header>
+
+    <div class="levels" role="group" aria-label="Độ khó">
+      <button type="button" data-level="0" aria-pressed="true">Dễ</button>
+      <button type="button" data-level="1" aria-pressed="false">Vừa</button>
+      <button type="button" data-level="2" aria-pressed="false">Khó</button>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board" id="board" aria-label="Bảng sudoku"></div>
+      <div class="overlay" id="overlay" hidden>
+        <p id="overlayText"></p>
+        <button id="overlayBtn" type="button">Chơi ván mới</button>
+      </div>
+    </div>
+
+    <div class="numpad" id="numpad" aria-label="Bàn phím số">
+      <button type="button" data-n="1">1</button>
+      <button type="button" data-n="2">2</button>
+      <button type="button" data-n="3">3</button>
+      <button type="button" data-n="4">4</button>
+      <button type="button" data-n="5">5</button>
+      <button type="button" data-n="6">6</button>
+      <button type="button" data-n="7">7</button>
+      <button type="button" data-n="8">8</button>
+      <button type="button" data-n="9">9</button>
+    </div>
+
+    <div class="tools">
+      <button id="noteBtn" type="button" aria-pressed="false">✏️ Ghi chú: Tắt</button>
+      <button id="eraseBtn" type="button">Xóa ô</button>
+      <button id="undoBtn" type="button">Hoàn tác</button>
+      <button id="hintBtn" type="button">Gợi ý (3)</button>
+      <button id="newBtn" type="button">Ván mới</button>
+    </div>
+
+    <p class="hint">Chọn một ô rồi bấm số (hoặc gõ phím số trên bàn phím). Phím mũi tên để di chuyển, N bật tắt ghi chú, Backspace để xóa.</p>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

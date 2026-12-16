@@ -6,6 +6,7 @@ const GAMES = [
   { title: "Rắn săn mồi", emoji: "🐍", href: "ransanmoi/index.html" },
   { title: "Dò mìn", emoji: "💣", href: "domin/index.html" },
   { title: "Xếp khối", emoji: "🧩", href: "xepkhoi/index.html" },
+  { title: "Sudoku", emoji: "🔟", href: "sudoku/index.html" },
 ];
 
 const menu = document.getElementById("menu");
