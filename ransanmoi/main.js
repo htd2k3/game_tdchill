@@ -2,8 +2,10 @@
 const N = 20; // bàn 20x20 ô
 const CELL = 24;
 const SIZE = N * CELL;
-const START_SPEED = 140; // ms mỗi bước, càng nhỏ càng nhanh
-const MIN_SPEED = 60;
+// Tốc độ tính bằng ms mỗi bước, số càng nhỏ rắn càng nhanh.
+const START_SPEED = 240; // lúc bắt đầu chậm
+const SPEED_STEP = 5; // mỗi lần ăn mồi nhanh thêm ngần này ms
+const MIN_SPEED = 70; // nhanh nhất
 const BEST_KEY = "ran-san-moi-best";
 
 const $ = (id) => document.getElementById(id);
@@ -110,7 +112,7 @@ function step() {
   snake.unshift(head);
   if (ate) {
     score += 10;
-    speed = Math.max(MIN_SPEED, speed - 3);
+    speed = Math.max(MIN_SPEED, speed - SPEED_STEP);
     placeFood();
     updateStats();
     if (!food) {
