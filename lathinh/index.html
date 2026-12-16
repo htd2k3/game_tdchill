@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lật hình</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <a class="home" href="../index.html">← Trang chủ</a>
+
+    <header class="bar">
+      <h1>Lật hình</h1>
+      <div class="stats">
+        <div>Lượt <b id="moves">0</b></div>
+        <div>Cặp <b id="pairs">0/6</b></div>
+        <div>Giờ <b id="time">0:00</b></div>
+        <div>Kỷ lục <b id="best">-</b></div>
+      </div>
+    </header>
+
+    <div class="levels" role="group" aria-label="Độ khó">
+      <button type="button" data-level="0" aria-pressed="true">Dễ</button>
+      <button type="button" data-level="1" aria-pressed="false">Vừa</button>
+      <button type="button" data-level="2" aria-pressed="false">Khó</button>
+    </div>
+
+    <div class="levels" role="group" aria-label="Chủ đề hình">
+      <button type="button" data-theme="0" aria-pressed="true">Thú</button>
+      <button type="button" data-theme="1" aria-pressed="false">Trái cây</button>
+      <button type="button" data-theme="2" aria-pressed="false">Phương tiện</button>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board" id="board"></div>
+      <div class="overlay" id="overlay" hidden>
+        <p id="overlayText"></p>
+        <button id="overlayBtn" type="button">Chơi lại</button>
+      </div>
+    </div>
+
+    <p class="msg" id="msg" aria-live="polite"></p>
+
+    <footer class="actions">
+      <button id="newBtn" type="button">Ván mới</button>
+    </footer>
+
+    <p class="hint">Lật hai thẻ để tìm cặp giống nhau, ít lượt nhất là giỏi nhất. Đầu ván các thẻ được cho xem trước một lúc, nhớ vị trí nhé.</p>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

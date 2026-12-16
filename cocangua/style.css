@@ -1,0 +1,151 @@
+:root {
+  --sky: #e6f1fb;
+  --ink: #1f3345;
+  --paper: #fffdf5;
+  --accent: #ff8a3d;
+  --size: min(560px, calc(100vw - 24px));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --sky: #14222e; --ink: #e8f1f8; }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--sky);
+  color: var(--ink);
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  padding: 16px 12px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.home {
+  align-self: flex-start;
+  color: var(--ink);
+  font-size: 0.95rem;
+  text-decoration: none;
+  opacity: 0.8;
+}
+.home:hover { opacity: 1; text-decoration: underline; }
+
+.bar {
+  width: var(--size);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+h1 { margin: 0; font-size: 1.8rem; }
+.turn { font-size: 1.05rem; display: flex; align-items: center; gap: 6px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+
+button { font: inherit; cursor: pointer; }
+
+.modes, .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+.modes button, .actions button, .dice-row button, .overlay button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+.modes button[aria-pressed="true"] { background: var(--ink); color: var(--sky); }
+.actions button:hover, .dice-row button:hover:not(:disabled) { background: var(--ink); color: var(--sky); }
+.dice-row button:disabled { opacity: 0.4; cursor: not-allowed; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.board-wrap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+}
+
+#board { display: block; width: var(--size); height: var(--size); }
+
+.pawn { transition: transform 0.3s ease; }
+.pawn .ring { display: none; fill: none; stroke: var(--accent); stroke-width: 0.1; stroke-dasharray: 0.2 0.12; }
+.pawn.movable { cursor: pointer; }
+.pawn.movable .ring { display: block; animation: spin 2.4s linear infinite; transform-origin: 0 0; }
+.pawn:focus-visible { outline: none; }
+.pawn:focus-visible .ring { display: block; stroke: #fff; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 34, 46, 0.82);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px;
+  font-size: 1.5rem;
+  text-align: center;
+}
+.overlay[hidden] { display: none; }
+.overlay p { margin: 0; }
+.overlay button { border-color: #fff; color: #fff; }
+.overlay button:hover { background: #fff; color: #14222e; }
+
+.dice-row { display: flex; align-items: center; gap: 16px; }
+.die {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  color: #1f3345;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #c9bf9f;
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.msg { margin: 0; min-height: 2.8em; max-width: var(--size); text-align: center; font-size: 0.98rem; }
+
+.players {
+  width: var(--size);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--paper);
+  color: #1f3345;
+  box-shadow: 0 3px 0 #c9bf9f;
+  font-size: 0.92rem;
+}
+.card.active { outline: 3px solid var(--accent); }
+.card .count { margin-left: auto; font-weight: bold; }
+
+.hint { margin: 0; max-width: var(--size); font-size: 0.85rem; opacity: 0.75; text-align: center; line-height: 1.45; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pawn { transition: none; }
+  .pawn.movable .ring { animation: none; }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cờ cá ngựa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <a class="home" href="../index.html">← Trang chủ</a>
+
+    <header class="bar">
+      <h1>Cờ cá ngựa</h1>
+      <div class="turn" id="turn" aria-live="polite"></div>
+    </header>
+
+    <div class="modes" role="group" aria-label="Số máy chơi cùng">
+      <button type="button" data-bots="0" aria-pressed="false">4 người</button>
+      <button type="button" data-bots="1" aria-pressed="true">1 máy</button>
+      <button type="button" data-bots="2" aria-pressed="false">2 máy</button>
+      <button type="button" data-bots="3" aria-pressed="false">3 máy</button>
+    </div>
+
+    <div class="board-wrap">
+      <svg id="board" viewBox="0 0 15 15" role="img" aria-label="Bàn cờ cá ngựa"></svg>
+      <div class="overlay" id="overlay" hidden>
+        <p id="overlayText"></p>
+        <button id="overlayBtn" type="button">Chơi lại</button>
+      </div>
+    </div>
+
+    <div class="dice-row">
+      <div class="die" id="die" aria-live="polite">🎲</div>
+      <button id="rollBtn" type="button">Tung xúc xắc</button>
+    </div>
+
+    <p class="msg" id="msg"></p>
+
+    <div class="players" id="players"></div>
+
+    <footer class="actions">
+      <button id="newBtn" type="button">Ván mới</button>
+    </footer>
+
+    <p class="hint">Tung được 6 mới đưa ngựa ra khỏi chuồng. Tung 6, đá ngựa đối thủ hoặc đưa ngựa về đích thì được tung tiếp. Ô có ngôi sao ★ và ô xuất phát là ô an toàn, không bị đá. Vào đích phải tung số vừa đủ. Ba lần 6 liên tiếp thì mất lượt. Ai đưa đủ 4 ngựa về đích trước là thắng.</p>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
