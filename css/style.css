@@ -1,0 +1,58 @@
+:root {
+  --sky: #e6f1fb;
+  --ink: #1f3345;
+  --btn: #fffdf5;
+  --btn-ink: #1f3345;
+  --btn-edge: #c9bf9f;
+  --accent: #ff8a3d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --sky: #14222e; --ink: #e8f1f8; }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--sky);
+  color: var(--ink);
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+}
+
+.page {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 48px 16px;
+  text-align: center;
+}
+
+h1 { margin: 0 0 4px; font-size: 2.4rem; }
+.sub { margin: 0 0 28px; opacity: 0.8; }
+
+.menu { display: flex; flex-direction: column; gap: 14px; }
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--btn);
+  color: var(--btn-ink);
+  box-shadow: 0 4px 0 var(--btn-edge);
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn .emoji { font-size: 1.8rem; line-height: 1; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--btn-edge); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover, .btn:active { transform: none; }
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nối thú</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="bar">
+      <h1>Nối thú</h1>
+      <div class="stats">
+        <div>Điểm <b id="score">0</b></div>
+        <div>Thời gian <b id="time">8:00</b></div>
+        <div>Còn lại <b id="left">80</b></div>
+      </div>
+    </header>
+
+    <div class="board-wrap">
+      <div class="board" id="board"></div>
+      <svg class="path" id="path" aria-hidden="true"></svg>
+      <div class="overlay" id="overlay" hidden>
+        <p id="overlayText"></p>
+        <button id="overlayBtn" type="button">Chơi lại</button>
+      </div>
+    </div>
+
+    <p class="msg" id="msg">Chọn hai con giống nhau để nối.</p>
+
+    <footer class="actions">
+      <button id="hintBtn" type="button">Gợi ý (3)</button>
+      <button id="shuffleBtn" type="button">Xáo trộn (3)</button>
+      <button id="newBtn" type="button">Ván mới</button>
+    </footer>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cờ caro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <a class="home" href="../index.html">← Trang chủ</a>
+
+    <header class="bar">
+      <h1>Cờ caro</h1>
+      <div class="status" id="status" aria-live="polite"></div>
+    </header>
+
+    <div class="modes" role="group" aria-label="Chế độ chơi">
+      <button id="modePvp" type="button" aria-pressed="true">2 người</button>
+      <button id="modeAi" type="button" aria-pressed="false">Chơi với máy</button>
+    </div>
+
+    <div class="board" id="board" aria-label="Bàn cờ"></div>
+
+    <footer class="actions">
+      <button id="undoBtn" type="button">Đi lại</button>
+      <button id="newBtn" type="button">Ván mới</button>
+    </footer>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+:root {
+  --sky: #e6f1fb;
+  --ink: #1f3345;
+  --paper: #fffdf5;
+  --line: #b9c7d6;
+  --x: #d8432e;
+  --o: #1f6fb2;
+  --win: #ffe08a;
+  --accent: #ff8a3d;
+  --cell: min(38px, calc((100vw - 24px) / 15));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --sky: #14222e; --ink: #e8f1f8; }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--sky);
+  color: var(--ink);
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  padding: 16px 12px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.home {
+  align-self: flex-start;
+  color: var(--ink);
+  font-size: 0.95rem;
+  text-decoration: none;
+  opacity: 0.8;
+}
+.home:hover { opacity: 1; text-decoration: underline; }
+
+.bar {
+  width: calc(var(--cell) * 15);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+h1 { margin: 0; font-size: 1.8rem; }
+.status { font-size: 1.05rem; font-weight: bold; min-height: 1.4em; }
+
+.modes, .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+button { font: inherit; cursor: pointer; }
+
+.modes button, .actions button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+.modes button[aria-pressed="true"] { background: var(--ink); color: var(--sky); }
+.actions button:hover { background: var(--ink); color: var(--sky); }
+.actions button:disabled { opacity: 0.4; cursor: not-allowed; }
+.actions button:disabled:hover { background: transparent; color: var(--ink); }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(15, var(--cell));
+  grid-auto-rows: var(--cell);
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 6px;
+}
+
+.cell {
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-size: calc(var(--cell) * 0.62);
+  font-weight: bold;
+  line-height: 1;
+}
+
+.cell:hover:not(.x):not(.o) { background: #eef4fa; }
+.cell:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.cell.x { color: var(--x); }
+.cell.o { color: var(--o); }
+.cell.last { background: #fff1e2; }
+.cell.win { background: var(--win); }
