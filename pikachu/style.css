@@ -37,6 +37,15 @@ body {
   gap: 12px;
 }
 
+.home {
+  align-self: flex-start;
+  color: var(--ink);
+  font-size: 0.95rem;
+  text-decoration: none;
+  opacity: 0.8;
+}
+.home:hover { opacity: 1; text-decoration: underline; }
+
 .bar {
   width: calc(var(--cell) * 12);
   display: flex;
