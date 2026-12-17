@@ -9,6 +9,7 @@ const GAMES = [
   { title: "Sudoku", emoji: "🔟", href: "sudoku/index.html" },
   { title: "Cờ cá ngựa", emoji: "🐴", href: "cocangua/index.html" },
   { title: "Lật hình", emoji: "🃏", href: "lathinh/index.html" },
+  { title: "Chim vượt tre", emoji: "🐦", href: "chimbay/index.html" },
 ];
 
 const menu = document.getElementById("menu");

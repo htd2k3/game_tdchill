@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chim vượt tre</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <a class="home" href="../index.html">← Trang chủ</a>
+
+    <header class="bar">
+      <h1>Chim vượt tre</h1>
+      <div class="stats">
+        <div>Điểm <b id="score">0</b></div>
+        <div>Cao nhất <b id="best">0</b></div>
+      </div>
+    </header>
+
+    <div class="levels" role="group" aria-label="Độ khó">
+      <button type="button" data-level="0" aria-pressed="false">Dễ</button>
+      <button type="button" data-level="1" aria-pressed="true">Vừa</button>
+      <button type="button" data-level="2" aria-pressed="false">Khó</button>
+    </div>
+
+    <div class="board-wrap">
+      <canvas id="canvas" aria-label="Bàn chơi chim vượt tre"></canvas>
+      <div class="overlay" id="overlay" hidden>
+        <p id="overlayText"></p>
+        <button id="overlayBtn" type="button">Bay lại</button>
+      </div>
+    </div>
+
+    <p class="hint">Chạm vào màn hình, bấm chuột hoặc bấm phím cách (↑, W) để chim vỗ cánh bay lên. Lách qua khe giữa các cụm tre, đừng chạm tre hay chạm đất. Phím P để tạm dừng.</p>
+
+    <footer class="actions">
+      <button id="pauseBtn" type="button">Tạm dừng</button>
+      <button id="newBtn" type="button">Ván mới</button>
+    </footer>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
